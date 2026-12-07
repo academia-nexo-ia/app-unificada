@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Academia Nexo IA - Panel</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen">
+  <header class="nexo-header">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-graduation-cap text-violet-700 text-xl"></i>
+        <span class="nexo-brand">Academia Nexo IA</span>
+      </div>
+      <button id="btn-logout" class="btn-ghost px-3 py-1.5 text-sm"><i class="fa-solid fa-right-from-bracket"></i> Salir</button>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 py-6">
+    <div class="mb-5">
+      <h1 class="text-white text-2xl font-extrabold drop-shadow">Hola de nuevo 👋</h1>
+      <p class="text-white/80 text-sm" id="user-email"></p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+      <!-- Maestro de Bolsillo -->
+      <div class="card p-5 flex flex-col">
+        <div class="w-12 h-12 rounded-xl btn-nexo flex items-center justify-center text-white text-xl mb-3"><i class="fa-solid fa-book"></i></div>
+        <h2 class="font-extrabold text-lg text-slate-800">Maestro de Bolsillo</h2>
+        <p class="text-slate-500 text-sm mt-2 flex-1">Tu maestro personal de bolsillo. 5 materias (Matemáticas, Español, Historia, Química, Cívica) organizadas en 4 meses de estudio progresivo. Practica a tu ritmo y domina cada materia mes a mes.</p>
+        <div id="act-maestro" class="mt-4"></div>
+      </div>
+
+      <!-- Reto de Materias -->
+      <div class="card p-5 flex flex-col">
+        <div class="w-12 h-12 rounded-xl btn-nexo flex items-center justify-center text-white text-xl mb-3"><i class="fa-solid fa-trophy"></i></div>
+        <h2 class="font-extrabold text-lg text-slate-800">Reto de Materias</h2>
+        <p class="text-slate-500 text-sm mt-2 flex-1">Pon a prueba todo lo que sabes en 6 materias en un solo reto. Matemáticas, Español, Historia, Química, Cívica e Inglés. Un simulador completo para regularizar tus conocimientos.</p>
+        <div id="act-reto" class="mt-4"></div>
+      </div>
+
+      <!-- Simulador de Ingles -->
+      <div class="card p-5 flex flex-col">
+        <div class="w-12 h-12 rounded-xl btn-nexo flex items-center justify-center text-white text-xl mb-3"><i class="fa-solid fa-language"></i></div>
+        <h2 class="font-extrabold text-lg text-slate-800">Simulador de Inglés</h2>
+        <p class="text-slate-500 text-sm mt-2 flex-1">200 preguntas de inglés para secundaria. 3 niveles: básico, intermedio y avanzado. Prepárate para el examen con preguntas reales y explicaciones.</p>
+        <div id="act-ingles" class="mt-4"></div>
+      </div>
+
+      <!-- Simulador EXANI-I -->
+      <div class="card p-5 flex flex-col">
+        <div class="w-12 h-12 rounded-xl bg-slate-200 flex items-center justify-center text-slate-500 text-xl mb-3"><i class="fa-solid fa-building-columns"></i></div>
+        <h2 class="font-extrabold text-lg text-slate-800">Simulador EXANI-I</h2>
+        <p class="text-slate-500 text-sm mt-2 flex-1">Prepárate para el examen de ingreso a la universidad. Simulador con preguntas reales del EXANI-I para que practiques en las mismas condiciones del examen.</p>
+        <div class="mt-4"><span class="badge-soon inline-block px-4 py-2 text-sm"><i class="fa-solid fa-clock"></i> Próximamente</span></div>
+      </div>
+
+    </div>
+  </main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+  const $ = id => document.getElementById(id);
+  auth.onAuthStateChanged(async user => {
+    if (!user) { location.href = "index.html"; return; }
+    $("user-email").textContent = user.email || "";
+    const isAdmin = ADMIN_UIDS.includes(user.uid);
+    let meses = [], producto = "";
+    try {
+      const snap = await db.collection("usuarios").doc(user.uid).get();
+      if (snap.exists) { const d = snap.data(); meses = d.meses_acceso || []; producto = d.producto || ""; }
+    } catch (e) {}
+
+    const maestro = isAdmin || meses.length > 0;
+    const reto    = isAdmin || producto === "reto_de_materias";
+    const ingles  = isAdmin || producto === "simulador_ingles";
+
+    setCard("act-maestro", maestro, "maestro/mes1.html", "hotmart");
+    setCard("act-reto",    reto,    "reto/index.html",   "mercado_pago");
+    setCard("act-ingles",  ingles,  "ingles/index.html", "mercado_pago");
+  });
+
+  function setCard(id, unlocked, href, payKey){
+    const el = document.getElementById(id);
+    if (unlocked) {
+      el.innerHTML = '<a href="'+href+'" class="btn-nexo w-full inline-block text-center py-2.5">Entrar <i class="fa-solid fa-arrow-right"></i></a>';
+    } else {
+      el.innerHTML = '<span class="badge-locked inline-block px-3 py-1.5 text-sm mb-2"><i class="fa-solid fa-lock"></i> Bloqueado</span>'
+        + '<a href="'+PAY_LINKS[payKey]+'" class="btn-pay w-full inline-block text-center py-2.5"><i class="fa-solid fa-credit-card"></i> Comprar acceso</a>';
+    }
+  }
+
+  document.getElementById("btn-logout").onclick = () => auth.signOut().then(()=>location.href="index.html");
+</script>
+</body>
+</html>

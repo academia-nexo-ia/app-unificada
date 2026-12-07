@@ -1,139 +1,72 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Academia Nexo IA · Mi Panel</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Academia Nexo IA - Inicia sesión</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <!-- ============ VISTA: LOGIN ============ -->
-  <section id="view-login" class="view view-center">
-    <div class="card auth-card">
-      <div class="brand">
-        <span class="brand-icon">🎓</span>
-        <h1>Academia Nexo IA</h1>
+<body class="flex items-center justify-center p-4">
+  <div class="card w-full max-w-md p-7 fade-in">
+    <div class="text-center mb-6">
+      <div class="w-16 h-16 mx-auto rounded-2xl btn-nexo flex items-center justify-center text-white text-2xl mb-3">
+        <i class="fa-solid fa-graduation-cap"></i>
       </div>
-      <p class="muted center">Inicia sesión para acceder a tus productos</p>
-
-      <div class="campo">
-        <label for="email">Correo electrónico</label>
-        <input type="email" id="email" placeholder="tu@correo.com" autocomplete="email">
-      </div>
-      <div class="campo">
-        <label for="password">Contraseña</label>
-        <input type="password" id="password" placeholder="Tu contraseña" autocomplete="current-password">
-      </div>
-
-      <button class="btn btn-primary btn-block" id="btn-login">Entrar</button>
-      <div class="msg msg-error" id="login-error"></div>
-      <div class="msg msg-loading" id="login-loading">Verificando…</div>
-
-      <p class="center small mt-14">
-        <a href="#" id="btn-recuperar" class="link">¿Olvidaste tu contraseña?</a>
-      </p>
-      <div class="msg msg-ok" id="login-aviso"></div>
+      <h1 class="nexo-brand text-2xl">Academia Nexo IA</h1>
+      <p class="text-slate-500 text-sm mt-1">Tu plataforma de simuladores educativos</p>
     </div>
-  </section>
 
-  <!-- ============ VISTA: CARGANDO ============ -->
-  <section id="view-loading" class="view view-center hidden">
-    <div class="spinner"></div>
-    <p class="muted">Cargando tu información…</p>
-  </section>
-
-  <!-- ============ VISTA: DASHBOARD ============ -->
-  <section id="view-dashboard" class="view hidden">
-    <header class="topbar">
-      <div class="brand small">
-        <span class="brand-icon">🎓</span>
-        <span>Academia Nexo IA</span>
-      </div>
-      <button class="btn btn-ghost" id="btn-logout">Cerrar sesión</button>
-    </header>
-
-    <div class="container">
-      <p class="welcome" id="welcome-msg"></p>
-
-      <div class="product-grid" id="product-grid">
-        <!-- Maestro de Bolsillo -->
-        <article class="product-card" data-product="maestro">
-          <div class="product-icon">📚</div>
-          <h2>Maestro de Bolsillo</h2>
-          <p class="product-desc">Tus materias por mes, de Septiembre a Mayo.</p>
-          <div class="product-state" id="state-maestro"></div>
-        </article>
-
-        <!-- Simulador EXANI-I -->
-        <article class="product-card" data-product="exani">
-          <div class="product-icon">🧭</div>
-          <h2>Simulador EXANI-I</h2>
-          <p class="product-desc">Practica con preguntas tipo EXANI-I y mide tu nivel.</p>
-          <div class="product-state" id="state-exani"></div>
-        </article>
-
-        <!-- Simulador Inglés -->
-        <article class="product-card" data-product="ingles">
-          <div class="product-icon">🗣️</div>
-          <h2>Simulador Inglés</h2>
-          <p class="product-desc">200 preguntas de inglés para secundaria, con explicación.</p>
-          <div class="product-state" id="state-ingles"></div>
-        </article>
-
-        <!-- Reto de Materias -->
-        <article class="product-card" data-product="reto">
-          <div class="product-icon">🏆</div>
-          <h2>Reto de Materias</h2>
-          <p class="product-desc">Reta lo que sabes con preguntas de todas las materias.</p>
-          <div class="product-state" id="state-reto"></div>
-        </article>
-      </div>
+    <div id="login-form">
+      <label class="block text-sm font-semibold text-slate-600 mb-1">Correo electrónico</label>
+      <input id="email" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com"
+        class="w-full border border-slate-300 rounded-xl px-4 py-3 mb-4 focus:outline-none focus:ring-2 focus:ring-violet-400">
+      <label class="block text-sm font-semibold text-slate-600 mb-1">Contraseña</label>
+      <input id="password" type="password" placeholder="••••••••"
+        class="w-full border border-slate-300 rounded-xl px-4 py-3 mb-4 focus:outline-none focus:ring-2 focus:ring-violet-400">
+      <p id="error" class="hidden text-red-600 text-sm mb-3"></p>
+      <button id="btn-login" class="btn-nexo w-full py-3 mb-3">Iniciar sesión</button>
+      <button id="btn-toggle" class="btn-ghost w-full py-3">¿No tienes cuenta? Regístrate</button>
     </div>
-  </section>
 
-  <!-- ============ VISTA: SIMULADOR ============ -->
-  <section id="view-simulator" class="view hidden">
-    <header class="topbar">
-      <div class="brand small">
-        <span class="brand-icon">📝</span>
-        <span id="sim-title">Simulador</span>
-      </div>
-      <button class="btn btn-ghost" id="btn-sim-exit">Salir</button>
-    </header>
-
-    <div class="container narrow">
-      <!-- progreso -->
-      <div class="progress-wrap" id="sim-progress-wrap">
-        <div class="progress-info">
-          <span id="sim-counter">Pregunta 1</span>
-          <span id="sim-score" class="muted">Aciertos: 0</span>
-        </div>
-        <div class="progress-bar"><div class="progress-fill" id="sim-fill"></div></div>
-      </div>
-
-      <!-- pregunta -->
-      <div class="card sim-card" id="sim-question">
-        <div class="sim-topic" id="sim-topic"></div>
-        <h3 class="sim-question" id="sim-question-text"></h3>
-        <div class="options" id="sim-options"></div>
-        <div class="explanation hidden" id="sim-explanation">
-          <p id="sim-explanation-text"></p>
-        </div>
-        <button class="btn btn-primary btn-block hidden" id="sim-next">Siguiente</button>
-      </div>
-
-      <!-- resultados -->
-      <div class="card sim-card hidden" id="sim-results">
-        <div class="results-icon" id="results-icon">🎉</div>
-        <h2 id="results-title">¡Terminaste!</h2>
-        <p class="results-score" id="results-score"></p>
-        <p class="muted center" id="results-msg"></p>
-        <button class="btn btn-primary btn-block" id="btn-sim-restart">Intentar de nuevo</button>
-        <button class="btn btn-ghost btn-block" id="btn-sim-back">Volver al panel</button>
-      </div>
+    <div id="register-form" class="hidden">
+      <label class="block text-sm font-semibold text-slate-600 mb-1">Correo electrónico</label>
+      <input id="r-email" type="email" placeholder="tucorreo@ejemplo.com"
+        class="w-full border border-slate-300 rounded-xl px-4 py-3 mb-4 focus:outline-none focus:ring-2 focus:ring-violet-400">
+      <label class="block text-sm font-semibold text-slate-600 mb-1">Contraseña</label>
+      <input id="r-password" type="password" placeholder="Mínimo 6 caracteres"
+        class="w-full border border-slate-300 rounded-xl px-4 py-3 mb-4 focus:outline-none focus:ring-2 focus:ring-violet-400">
+      <p id="r-error" class="hidden text-red-600 text-sm mb-3"></p>
+      <button id="btn-register" class="btn-nexo w-full py-3 mb-3">Crear cuenta</button>
+      <button id="btn-toggle2" class="btn-ghost w-full py-3">Ya tengo cuenta</button>
     </div>
-  </section>
+  </div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+  const $ = id => document.getElementById(id);
+  auth.onAuthStateChanged(u => { if (u) location.href = "dashboard.html"; });
 
-  <script type="module" src="app.js"></script>
+  function showErr(el, msg){ el.textContent = msg; el.classList.remove("hidden"); }
+  function hideErr(el){ el.classList.add("hidden"); }
+
+  $("btn-login").onclick = () => {
+    hideErr($("error"));
+    auth.signInWithEmailAndPassword($("email").value.trim(), $("password").value)
+      .then(()=>{ location.href = "dashboard.html"; })
+      .catch(e => showErr($("error"), "Correo o contraseña incorrectos."));
+  };
+  $("btn-register").onclick = () => {
+    hideErr($("r-error"));
+    auth.createUserWithEmailAndPassword($("r-email").value.trim(), $("r-password").value)
+      .then(()=>{ location.href = "dashboard.html"; })
+      .catch(e => showErr($("r-error"), "No se pudo crear la cuenta. Revisa los datos."));
+  };
+  $("btn-toggle").onclick = ()=>{ $("login-form").classList.add("hidden"); $("register-form").classList.remove("hidden"); };
+  $("btn-toggle2").onclick = ()=>{ $("register-form").classList.add("hidden"); $("login-form").classList.remove("hidden"); };
+</script>
 </body>
 </html>
