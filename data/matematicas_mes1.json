@@ -1,0 +1,758 @@
+{
+  "materia": "Matemáticas",
+  "grado": "3° de Secundaria",
+  "mes": 1,
+  "total_preguntas": 50,
+  "preguntas": [
+    {
+      "id": 1,
+      "pregunta": "¿Cuál de los siguientes números es irracional?",
+      "options": {
+        "A": "√2",
+        "B": "√9",
+        "C": "3/4",
+        "D": "0.5"
+      },
+      "correctAnswer": "A",
+      "explanation": "√2 es irracional porque no puede expresarse como fracción de enteros. Su decimal es infinito y no periódico. √9 = 3 es racional, al igual que 3/4 y 0.5.",
+      "subject": "Matemáticas",
+      "topic": "Números reales",
+      "level": "Básico"
+    },
+    {
+      "id": 2,
+      "pregunta": "¿Qué tipo de número es π (pi)?",
+      "options": {
+        "A": "Racional",
+        "B": "Irracional",
+        "C": "Natural",
+        "D": "Entero"
+      },
+      "correctAnswer": "B",
+      "explanation": "π es irracional porque su valor decimal es infinito y no periódico. No puede expresarse como una fracción exacta de dos números enteros.",
+      "subject": "Matemáticas",
+      "topic": "Números reales",
+      "level": "Básico"
+    },
+    {
+      "id": 3,
+      "pregunta": "¿Cuál es el resultado de √(25/49)?",
+      "options": {
+        "A": "7/5",
+        "B": "25/7",
+        "C": "5/49",
+        "D": "5/7"
+      },
+      "correctAnswer": "D",
+      "explanation": "√(25/49) = √25 / √49 = 5/7. La raíz cuadrada de una fracción se obtiene sacando raíz del numerador y del denominador por separado.",
+      "subject": "Matemáticas",
+      "topic": "Números reales",
+      "level": "Básico"
+    },
+    {
+      "id": 4,
+      "pregunta": "¿Cuál de los siguientes conjuntos contiene SOLO números racionales?",
+      "options": {
+        "A": "π, √2, 1/3",
+        "B": "√7, 0.333..., π",
+        "C": "1/2, 0.75, 3",
+        "D": "√2, √3, √5"
+      },
+      "correctAnswer": "C",
+      "explanation": "1/2, 0.75 (3/4) y 3 son racionales. Los números racionales se pueden expresar como fracción de dos enteros. Los demás incluyen irracionales.",
+      "subject": "Matemáticas",
+      "topic": "Números reales",
+      "level": "Intermedio"
+    },
+    {
+      "id": 5,
+      "pregunta": "¿Cuál es el valor aproximado de √50?",
+      "options": {
+        "A": "6",
+        "B": "8",
+        "C": "7",
+        "D": "7.07"
+      },
+      "correctAnswer": "D",
+      "explanation": "√50 ≈ 7.07. Como 7² = 49 y 8² = 64, √50 está entre 7 y 8, más cerca de 7. Exactamente √50 = 5√2 ≈ 7.071.",
+      "subject": "Matemáticas",
+      "topic": "Números reales",
+      "level": "Intermedio"
+    },
+    {
+      "id": 6,
+      "pregunta": "¿Cuál es el orden correcto de menor a mayor: -3, √5, 0, -1/2?",
+      "options": {
+        "A": "√5, 0, -1/2, -3",
+        "B": "0, -1/2, -3, √5",
+        "C": "-3, -1/2, 0, √5",
+        "D": "-1/2, -3, 0, √5"
+      },
+      "correctAnswer": "C",
+      "explanation": "-3 < -0.5 < 0 < √5 (≈2.236). Los negativos van primero (el más pequeño es el más negativo), luego el cero y los positivos.",
+      "subject": "Matemáticas",
+      "topic": "Números reales",
+      "level": "Intermedio"
+    },
+    {
+      "id": 7,
+      "pregunta": "¿Cuánto es (-3)²?",
+      "options": {
+        "A": "6",
+        "B": "9",
+        "C": "-6",
+        "D": "-9"
+      },
+      "correctAnswer": "B",
+      "explanation": "(-3)² = (-3) × (-3) = 9. Cuando el exponente es par, el resultado de un número negativo elevado a potencia es positivo.",
+      "subject": "Matemáticas",
+      "topic": "Potencias",
+      "level": "Básico"
+    },
+    {
+      "id": 8,
+      "pregunta": "¿Cuál es el resultado de 2⁵?",
+      "options": {
+        "A": "64",
+        "B": "10",
+        "C": "16",
+        "D": "32"
+      },
+      "correctAnswer": "D",
+      "explanation": "2⁵ = 2 × 2 × 2 × 2 × 2 = 32.",
+      "subject": "Matemáticas",
+      "topic": "Potencias",
+      "level": "Básico"
+    },
+    {
+      "id": 9,
+      "pregunta": "¿Cuánto es 3⁰?",
+      "options": {
+        "A": "1",
+        "B": "Indefinido",
+        "C": "0",
+        "D": "3"
+      },
+      "correctAnswer": "A",
+      "explanation": "Cualquier número diferente de cero elevado a la potencia 0 es igual a 1. Propiedad: a⁰ = 1.",
+      "subject": "Matemáticas",
+      "topic": "Potencias",
+      "level": "Básico"
+    },
+    {
+      "id": 10,
+      "pregunta": "¿Cuál es el resultado de 10³?",
+      "options": {
+        "A": "100",
+        "B": "30",
+        "C": "300",
+        "D": "1000"
+      },
+      "correctAnswer": "D",
+      "explanation": "10³ = 10 × 10 × 10 = 1,000. Una potencia de 10 equivale a 1 seguido de tantos ceros como indica el exponente.",
+      "subject": "Matemáticas",
+      "topic": "Potencias",
+      "level": "Básico"
+    },
+    {
+      "id": 11,
+      "pregunta": "¿Cuánto es 2³ × 2²?",
+      "options": {
+        "A": "2⁵",
+        "B": "4⁶",
+        "C": "4⁵",
+        "D": "2⁶"
+      },
+      "correctAnswer": "A",
+      "explanation": "Cuando se multiplican potencias con la misma base, se suman los exponentes: 2³ × 2² = 2^(3+2) = 2⁵ = 32.",
+      "subject": "Matemáticas",
+      "topic": "Potencias",
+      "level": "Intermedio"
+    },
+    {
+      "id": 12,
+      "pregunta": "¿Cuánto es (2³)²?",
+      "options": {
+        "A": "2⁵",
+        "B": "2⁹",
+        "C": "4⁶",
+        "D": "2⁶"
+      },
+      "correctAnswer": "D",
+      "explanation": "Cuando una potencia se eleva a otra, se multiplican los exponentes: (2³)² = 2^(3×2) = 2⁶ = 64.",
+      "subject": "Matemáticas",
+      "topic": "Potencias",
+      "level": "Intermedio"
+    },
+    {
+      "id": 13,
+      "pregunta": "¿Cuál es el resultado de 5⁻²?",
+      "options": {
+        "A": "1/25",
+        "B": "-25",
+        "C": "1/10",
+        "D": "-10"
+      },
+      "correctAnswer": "A",
+      "explanation": "5⁻² = 1/5² = 1/25. Un exponente negativo indica el recíproco: a⁻ⁿ = 1/aⁿ.",
+      "subject": "Matemáticas",
+      "topic": "Potencias",
+      "level": "Intermedio"
+    },
+    {
+      "id": 14,
+      "pregunta": "¿Cuánto es 4⁶ ÷ 4³?",
+      "options": {
+        "A": "4²",
+        "B": "4³",
+        "C": "1³",
+        "D": "4⁹"
+      },
+      "correctAnswer": "B",
+      "explanation": "Al dividir potencias con la misma base, se restan los exponentes: 4⁶ ÷ 4³ = 4^(6-3) = 4³ = 64.",
+      "subject": "Matemáticas",
+      "topic": "Potencias",
+      "level": "Intermedio"
+    },
+    {
+      "id": 15,
+      "pregunta": "¿Cuál es la raíz cúbica de 27?",
+      "options": {
+        "A": "7",
+        "B": "3",
+        "C": "9",
+        "D": "4"
+      },
+      "correctAnswer": "B",
+      "explanation": "∛27 = 3 porque 3³ = 27.",
+      "subject": "Matemáticas",
+      "topic": "Raíces",
+      "level": "Básico"
+    },
+    {
+      "id": 16,
+      "pregunta": "¿Cuál es la raíz cuadrada de 0.25?",
+      "options": {
+        "A": "0.025",
+        "B": "0.5",
+        "C": "2.5",
+        "D": "5"
+      },
+      "correctAnswer": "B",
+      "explanation": "√0.25 = 0.5 porque 0.5 × 0.5 = 0.25.",
+      "subject": "Matemáticas",
+      "topic": "Raíces",
+      "level": "Intermedio"
+    },
+    {
+      "id": 17,
+      "pregunta": "¿Cuánto es √(16 × 9)?",
+      "options": {
+        "A": "144",
+        "B": "25",
+        "C": "12",
+        "D": "72"
+      },
+      "correctAnswer": "C",
+      "explanation": "√(16 × 9) = √16 × √9 = 4 × 3 = 12.",
+      "subject": "Matemáticas",
+      "topic": "Raíces",
+      "level": "Intermedio"
+    },
+    {
+      "id": 18,
+      "pregunta": "¿Cuál es el resultado de ∛(-8)?",
+      "options": {
+        "A": "-2",
+        "B": "-4",
+        "C": "No existe",
+        "D": "2"
+      },
+      "correctAnswer": "A",
+      "explanation": "∛(-8) = -2 porque (-2)³ = -8. Las raíces cúbicas de números negativos sí existen y son negativas.",
+      "subject": "Matemáticas",
+      "topic": "Raíces",
+      "level": "Avanzado"
+    },
+    {
+      "id": 19,
+      "pregunta": "¿Cuál es el valor de 3x + 5 cuando x = 4?",
+      "options": {
+        "A": "32",
+        "B": "17",
+        "C": "23",
+        "D": "12"
+      },
+      "correctAnswer": "B",
+      "explanation": "3(4) + 5 = 12 + 5 = 17.",
+      "subject": "Matemáticas",
+      "topic": "Álgebra",
+      "level": "Básico"
+    },
+    {
+      "id": 20,
+      "pregunta": "¿Cuál es la solución de la ecuación 2x - 6 = 10?",
+      "options": {
+        "A": "x = 4",
+        "B": "x = 2",
+        "C": "x = 8",
+        "D": "x = 16"
+      },
+      "correctAnswer": "C",
+      "explanation": "2x - 6 = 10 → 2x = 16 → x = 8.",
+      "subject": "Matemáticas",
+      "topic": "Álgebra",
+      "level": "Básico"
+    },
+    {
+      "id": 21,
+      "pregunta": "Simplifica: 5x + 3y - 2x + y",
+      "options": {
+        "A": "7x + 4y",
+        "B": "3x + 2y",
+        "C": "7x + 2y",
+        "D": "3x + 4y"
+      },
+      "correctAnswer": "D",
+      "explanation": "5x + 3y - 2x + y = (5x - 2x) + (3y + y) = 3x + 4y.",
+      "subject": "Matemáticas",
+      "topic": "Álgebra",
+      "level": "Básico"
+    },
+    {
+      "id": 22,
+      "pregunta": "¿Cuál es el resultado de (x + 3)(x - 3)?",
+      "options": {
+        "A": "x² - 6x + 9",
+        "B": "x² - 9",
+        "C": "x² + 6x - 9",
+        "D": "x² + 9"
+      },
+      "correctAnswer": "B",
+      "explanation": "(x + 3)(x - 3) = x² - 9 (diferencia de cuadrados).",
+      "subject": "Matemáticas",
+      "topic": "Álgebra",
+      "level": "Intermedio"
+    },
+    {
+      "id": 23,
+      "pregunta": "¿Cuál es la solución del sistema: x + y = 5 y x - y = 1?",
+      "options": {
+        "A": "x=3, y=2",
+        "B": "x=4, y=1",
+        "C": "x=1, y=4",
+        "D": "x=2, y=3"
+      },
+      "correctAnswer": "A",
+      "explanation": "Sumando: 2x = 6 → x = 3. Luego y = 2.",
+      "subject": "Matemáticas",
+      "topic": "Álgebra",
+      "level": "Intermedio"
+    },
+    {
+      "id": 24,
+      "pregunta": "Factoriza: x² - 5x + 6",
+      "options": {
+        "A": "(x-1)(x-6)",
+        "B": "(x-2)(x-3)",
+        "C": "(x+2)(x-3)",
+        "D": "(x+2)(x+3)"
+      },
+      "correctAnswer": "B",
+      "explanation": "x² - 5x + 6 = (x-2)(x-3).",
+      "subject": "Matemáticas",
+      "topic": "Álgebra",
+      "level": "Avanzado"
+    },
+    {
+      "id": 25,
+      "pregunta": "¿Cuál es el área de un triángulo con base 8 cm y altura 5 cm?",
+      "options": {
+        "A": "20 cm²",
+        "B": "40 cm²",
+        "C": "80 cm²",
+        "D": "13 cm²"
+      },
+      "correctAnswer": "A",
+      "explanation": "Área = (base × altura) / 2 = (8 × 5) / 2 = 20 cm².",
+      "subject": "Matemáticas",
+      "topic": "Geometría",
+      "level": "Básico"
+    },
+    {
+      "id": 26,
+      "pregunta": "¿Cuál es el perímetro de un rectángulo de 12 cm de largo y 5 cm de ancho?",
+      "options": {
+        "A": "120 cm",
+        "B": "60 cm",
+        "C": "34 cm",
+        "D": "17 cm"
+      },
+      "correctAnswer": "C",
+      "explanation": "Perímetro = 2(largo + ancho) = 2(12 + 5) = 34 cm.",
+      "subject": "Matemáticas",
+      "topic": "Geometría",
+      "level": "Básico"
+    },
+    {
+      "id": 27,
+      "pregunta": "Un círculo tiene radio de 7 cm. ¿Cuál es su área? (usa π ≈ 3.14)",
+      "options": {
+        "A": "153.86 cm²",
+        "B": "43.96 cm²",
+        "C": "21.98 cm²",
+        "D": "307.72 cm²"
+      },
+      "correctAnswer": "A",
+      "explanation": "Área = π × r² = 3.14 × 49 ≈ 153.86 cm².",
+      "subject": "Matemáticas",
+      "topic": "Geometría",
+      "level": "Básico"
+    },
+    {
+      "id": 28,
+      "pregunta": "¿Cuál es la hipotenusa de un triángulo rectángulo con catetos 3 cm y 4 cm?",
+      "options": {
+        "A": "√7 cm",
+        "B": "6 cm",
+        "C": "7 cm",
+        "D": "5 cm"
+      },
+      "correctAnswer": "D",
+      "explanation": "Por el teorema de Pitágoras: √(3² + 4²) = √25 = 5 cm.",
+      "subject": "Matemáticas",
+      "topic": "Geometría",
+      "level": "Intermedio"
+    },
+    {
+      "id": 29,
+      "pregunta": "¿Cuál es el volumen de un cubo de arista 4 cm?",
+      "options": {
+        "A": "16 cm³",
+        "B": "48 cm³",
+        "C": "24 cm³",
+        "D": "64 cm³"
+      },
+      "correctAnswer": "D",
+      "explanation": "Volumen = arista³ = 4³ = 64 cm³.",
+      "subject": "Matemáticas",
+      "topic": "Geometría",
+      "level": "Intermedio"
+    },
+    {
+      "id": 30,
+      "pregunta": "En el grupo hay 10 alumnos con calificaciones: 8, 7, 9, 6, 8, 10, 7, 8, 9, 8. ¿Cuál es la moda?",
+      "options": {
+        "A": "7",
+        "B": "10",
+        "C": "9",
+        "D": "8"
+      },
+      "correctAnswer": "D",
+      "explanation": "La moda es el número que más se repite. El 8 aparece 4 veces.",
+      "subject": "Matemáticas",
+      "topic": "Estadística",
+      "level": "Básico"
+    },
+    {
+      "id": 31,
+      "pregunta": "¿Cuál es la media de: 5, 8, 6, 9, 7?",
+      "options": {
+        "A": "7.5",
+        "B": "6",
+        "C": "7",
+        "D": "8"
+      },
+      "correctAnswer": "C",
+      "explanation": "Media = (5+8+6+9+7)/5 = 35/5 = 7.",
+      "subject": "Matemáticas",
+      "topic": "Estadística",
+      "level": "Básico"
+    },
+    {
+      "id": 32,
+      "pregunta": "En los datos: 3, 5, 7, 9, 11. ¿Cuál es la mediana?",
+      "options": {
+        "A": "5",
+        "B": "9",
+        "C": "35",
+        "D": "7"
+      },
+      "correctAnswer": "D",
+      "explanation": "Con 5 datos ordenados, la mediana es el valor central: 7.",
+      "subject": "Matemáticas",
+      "topic": "Estadística",
+      "level": "Básico"
+    },
+    {
+      "id": 33,
+      "pregunta": "Se lanza un dado de 6 caras. ¿Cuál es la probabilidad de obtener un número par?",
+      "options": {
+        "A": "1/2",
+        "B": "2/3",
+        "C": "1/6",
+        "D": "1/3"
+      },
+      "correctAnswer": "A",
+      "explanation": "Números pares: 2,4,6 → 3 de 6 → 3/6 = 1/2.",
+      "subject": "Matemáticas",
+      "topic": "Probabilidad",
+      "level": "Básico"
+    },
+    {
+      "id": 34,
+      "pregunta": "Una bolsa tiene 3 canicas rojas, 2 azules y 5 verdes. ¿Probabilidad de sacar una azul?",
+      "options": {
+        "A": "2/5",
+        "B": "1/5",
+        "C": "1/10",
+        "D": "1/2"
+      },
+      "correctAnswer": "B",
+      "explanation": "2 azules de 10 totales → 2/10 = 1/5.",
+      "subject": "Matemáticas",
+      "topic": "Probabilidad",
+      "level": "Intermedio"
+    },
+    {
+      "id": 35,
+      "pregunta": "¿Cuál es el rango de los datos: 4, 8, 15, 16, 23, 42?",
+      "options": {
+        "A": "38",
+        "B": "46",
+        "C": "42",
+        "D": "4"
+      },
+      "correctAnswer": "A",
+      "explanation": "Rango = máximo - mínimo = 42 - 4 = 38.",
+      "subject": "Matemáticas",
+      "topic": "Estadística",
+      "level": "Intermedio"
+    },
+    {
+      "id": 36,
+      "pregunta": "¿Qué tipo de función representa y = 3x + 2?",
+      "options": {
+        "A": "Exponencial",
+        "B": "Cúbica",
+        "C": "Lineal",
+        "D": "Cuadrática"
+      },
+      "correctAnswer": "C",
+      "explanation": "Es una función lineal (grado 1). Su gráfica es una línea recta.",
+      "subject": "Matemáticas",
+      "topic": "Funciones",
+      "level": "Básico"
+    },
+    {
+      "id": 37,
+      "pregunta": "En la función y = mx + b, ¿qué representa 'm'?",
+      "options": {
+        "A": "El dominio",
+        "B": "El intercepto en y",
+        "C": "El intercepto en x",
+        "D": "La pendiente"
+      },
+      "correctAnswer": "D",
+      "explanation": "'m' es la pendiente de la recta.",
+      "subject": "Matemáticas",
+      "topic": "Funciones",
+      "level": "Intermedio"
+    },
+    {
+      "id": 38,
+      "pregunta": "¿Cuáles son las coordenadas del punto de intersección de y = x + 2 y y = -x + 4?",
+      "options": {
+        "A": "(0, 2)",
+        "B": "(3, 1)",
+        "C": "(2, 4)",
+        "D": "(1, 3)"
+      },
+      "correctAnswer": "D",
+      "explanation": "Igualando: x + 2 = -x + 4 → 2x = 2 → x = 1, y = 3.",
+      "subject": "Matemáticas",
+      "topic": "Funciones",
+      "level": "Avanzado"
+    },
+    {
+      "id": 39,
+      "pregunta": "¿Qué figura describe la gráfica de y = x²?",
+      "options": {
+        "A": "Una línea recta",
+        "B": "Un círculo",
+        "C": "Una parábola",
+        "D": "Un triángulo"
+      },
+      "correctAnswer": "C",
+      "explanation": "y = x² es una función cuadrática y su gráfica es una parábola.",
+      "subject": "Matemáticas",
+      "topic": "Funciones",
+      "level": "Intermedio"
+    },
+    {
+      "id": 40,
+      "pregunta": "¿Cuánto es el 20% de 350?",
+      "options": {
+        "A": "70",
+        "B": "60",
+        "C": "50",
+        "D": "80"
+      },
+      "correctAnswer": "A",
+      "explanation": "20% de 350 = 0.20 × 350 = 70.",
+      "subject": "Matemáticas",
+      "topic": "Porcentajes",
+      "level": "Básico"
+    },
+    {
+      "id": 41,
+      "pregunta": "Un artículo cuesta $800 y tiene un descuento del 15%. ¿Cuánto pagas?",
+      "options": {
+        "A": "$785",
+        "B": "$680",
+        "C": "$120",
+        "D": "$920"
+      },
+      "correctAnswer": "B",
+      "explanation": "Descuento = 0.15 × 800 = 120. Precio final = 800 - 120 = 680.",
+      "subject": "Matemáticas",
+      "topic": "Porcentajes",
+      "level": "Intermedio"
+    },
+    {
+      "id": 42,
+      "pregunta": "Si 6 obreros terminan un trabajo en 4 días, ¿cuántos días tardan 8 obreros?",
+      "options": {
+        "A": "5 días",
+        "B": "6 días",
+        "C": "3 días",
+        "D": "2 días"
+      },
+      "correctAnswer": "C",
+      "explanation": "Trabajo total = 6 × 4 = 24 días-obrero. Con 8 obreros: 24 ÷ 8 = 3 días.",
+      "subject": "Matemáticas",
+      "topic": "Proporcionalidad",
+      "level": "Avanzado"
+    },
+    {
+      "id": 43,
+      "pregunta": "Si el precio subió de $200 a $250, ¿cuál es el porcentaje de aumento?",
+      "options": {
+        "A": "125%",
+        "B": "50%",
+        "C": "20%",
+        "D": "25%"
+      },
+      "correctAnswer": "D",
+      "explanation": "Aumento = 50. Porcentaje = (50 / 200) × 100 = 25%.",
+      "subject": "Matemáticas",
+      "topic": "Porcentajes",
+      "level": "Intermedio"
+    },
+    {
+      "id": 44,
+      "pregunta": "¿Cuánto es (-4) × (-6)?",
+      "options": {
+        "A": "-10",
+        "B": "10",
+        "C": "24",
+        "D": "-24"
+      },
+      "correctAnswer": "C",
+      "explanation": "Negativo × negativo = positivo → 24.",
+      "subject": "Matemáticas",
+      "topic": "Números enteros",
+      "level": "Básico"
+    },
+    {
+      "id": 45,
+      "pregunta": "Resuelve: 3² + 4² - √25",
+      "options": {
+        "A": "15",
+        "B": "30",
+        "C": "10",
+        "D": "20"
+      },
+      "correctAnswer": "D",
+      "explanation": "9 + 16 - 5 = 20.",
+      "subject": "Matemáticas",
+      "topic": "Operaciones combinadas",
+      "level": "Intermedio"
+    },
+    {
+      "id": 46,
+      "pregunta": "¿Cuál es el MCM de 12 y 18?",
+      "options": {
+        "A": "18",
+        "B": "36",
+        "C": "6",
+        "D": "216"
+      },
+      "correctAnswer": "B",
+      "explanation": "MCM(12,18) = 36.",
+      "subject": "Matemáticas",
+      "topic": "Divisibilidad",
+      "level": "Intermedio"
+    },
+    {
+      "id": 47,
+      "pregunta": "¿Cuál es el MCD de 24 y 36?",
+      "options": {
+        "A": "6",
+        "B": "4",
+        "C": "12",
+        "D": "72"
+      },
+      "correctAnswer": "C",
+      "explanation": "MCD(24,36) = 12.",
+      "subject": "Matemáticas",
+      "topic": "Divisibilidad",
+      "level": "Intermedio"
+    },
+    {
+      "id": 48,
+      "pregunta": "¿Cuál es el resultado de 2 + 3 × 4 - 1?",
+      "options": {
+        "A": "13",
+        "B": "21",
+        "C": "19",
+        "D": "15"
+      },
+      "correctAnswer": "A",
+      "explanation": "Primero multiplicación: 2 + 12 - 1 = 13.",
+      "subject": "Matemáticas",
+      "topic": "Operaciones combinadas",
+      "level": "Básico"
+    },
+    {
+      "id": 49,
+      "pregunta": "Un terreno rectangular mide 15 m de largo y tiene un área de 90 m². ¿Cuál es su ancho?",
+      "options": {
+        "A": "5 m",
+        "B": "6 m",
+        "C": "7 m",
+        "D": "75 m"
+      },
+      "correctAnswer": "B",
+      "explanation": "Ancho = Área / Largo = 90 / 15 = 6 m.",
+      "subject": "Matemáticas",
+      "topic": "Geometría",
+      "level": "Básico"
+    },
+    {
+      "id": 50,
+      "pregunta": "¿Cuál es el orden correcto de menor a mayor: -3, √5, 0, -1/2?",
+      "options": {
+        "A": "√5, 0, -1/2, -3",
+        "B": "0, -1/2, -3, √5",
+        "C": "-3, -1/2, 0, √5",
+        "D": "-1/2, -3, 0, √5"
+      },
+      "correctAnswer": "C",
+      "explanation": "-3 < -0.5 < 0 < √5.",
+      "subject": "Matemáticas",
+      "topic": "Números reales",
+      "level": "Intermedio"
+    }
+  ]
+}
