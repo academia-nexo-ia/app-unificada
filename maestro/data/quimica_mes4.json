@@ -1,0 +1,50 @@
+{
+  "_comment": "REPLACE WITH ACTUAL DATA FROM GITHUB - este es un archivo de ejemplo con la estructura correcta. Copia aqui el JSON real.",
+  "questions": [
+    {
+      "id": 1,
+      "pregunta": "¿Cuál es el resultado de 2 + 3 × 4 - 1?",
+      "options": {
+        "A": "13",
+        "B": "21",
+        "C": "19",
+        "D": "15"
+      },
+      "correctAnswer": "A",
+      "explanation": "Primero la multiplicación: 3 × 4 = 12, luego 2 + 12 - 1 = 13.",
+      "subject": "Química",
+      "topic": "Mes 4",
+      "level": "Básico"
+    },
+    {
+      "id": 2,
+      "pregunta": "¿Cuál de las siguientes opciones es un ejemplo de pregunta de Química?",
+      "options": {
+        "A": "Opción A",
+        "B": "Opción B",
+        "C": "Opción C",
+        "D": "Opción D"
+      },
+      "correctAnswer": "B",
+      "explanation": "Este es un texto de explicación de ejemplo. Reemplázalo con la explicación real.",
+      "subject": "Química",
+      "topic": "Mes 4",
+      "level": "Básico"
+    },
+    {
+      "id": 3,
+      "pregunta": "Pregunta de ejemplo número 3 para Química.",
+      "options": {
+        "A": "Uno",
+        "B": "Dos",
+        "C": "Tres",
+        "D": "Cuatro"
+      },
+      "correctAnswer": "C",
+      "explanation": "Explicación de ejemplo. Elimina este archivo y coloca el JSON real.",
+      "subject": "Química",
+      "topic": "Mes 4",
+      "level": "Intermedio"
+    }
+  ]
+}
