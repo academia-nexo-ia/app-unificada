@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Academia Nexo IA · Mi Panel</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ============ VISTA: LOGIN ============ -->
+  <section id="view-login" class="view view-center">
+    <div class="card auth-card">
+      <div class="brand">
+        <span class="brand-icon">🎓</span>
+        <h1>Academia Nexo IA</h1>
+      </div>
+      <p class="muted center">Inicia sesión para acceder a tus productos</p>
+
+      <div class="campo">
+        <label for="email">Correo electrónico</label>
+        <input type="email" id="email" placeholder="tu@correo.com" autocomplete="email">
+      </div>
+      <div class="campo">
+        <label for="password">Contraseña</label>
+        <input type="password" id="password" placeholder="Tu contraseña" autocomplete="current-password">
+      </div>
+
+      <button class="btn btn-primary btn-block" id="btn-login">Entrar</button>
+      <div class="msg msg-error" id="login-error"></div>
+      <div class="msg msg-loading" id="login-loading">Verificando…</div>
+
+      <p class="center small mt-14">
+        <a href="#" id="btn-recuperar" class="link">¿Olvidaste tu contraseña?</a>
+      </p>
+      <div class="msg msg-ok" id="login-aviso"></div>
+    </div>
+  </section>
+
+  <!-- ============ VISTA: CARGANDO ============ -->
+  <section id="view-loading" class="view view-center hidden">
+    <div class="spinner"></div>
+    <p class="muted">Cargando tu información…</p>
+  </section>
+
+  <!-- ============ VISTA: DASHBOARD ============ -->
+  <section id="view-dashboard" class="view hidden">
+    <header class="topbar">
+      <div class="brand small">
+        <span class="brand-icon">🎓</span>
+        <span>Academia Nexo IA</span>
+      </div>
+      <button class="btn btn-ghost" id="btn-logout">Cerrar sesión</button>
+    </header>
+
+    <div class="container">
+      <p class="welcome" id="welcome-msg"></p>
+
+      <div class="product-grid" id="product-grid">
+        <!-- Maestro de Bolsillo -->
+        <article class="product-card" data-product="maestro">
+          <div class="product-icon">📚</div>
+          <h2>Maestro de Bolsillo</h2>
+          <p class="product-desc">Tus materias por mes, de Septiembre a Mayo.</p>
+          <div class="product-state" id="state-maestro"></div>
+        </article>
+
+        <!-- Simulador EXANI-I -->
+        <article class="product-card" data-product="exani">
+          <div class="product-icon">🧭</div>
+          <h2>Simulador EXANI-I</h2>
+          <p class="product-desc">Practica con preguntas tipo EXANI-I y mide tu nivel.</p>
+          <div class="product-state" id="state-exani"></div>
+        </article>
+
+        <!-- Simulador Inglés -->
+        <article class="product-card" data-product="ingles">
+          <div class="product-icon">🗣️</div>
+          <h2>Simulador Inglés</h2>
+          <p class="product-desc">200 preguntas de inglés para secundaria, con explicación.</p>
+          <div class="product-state" id="state-ingles"></div>
+        </article>
+
+        <!-- Reto de Materias -->
+        <article class="product-card" data-product="reto">
+          <div class="product-icon">🏆</div>
+          <h2>Reto de Materias</h2>
+          <p class="product-desc">Reta lo que sabes con preguntas de todas las materias.</p>
+          <div class="product-state" id="state-reto"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VISTA: SIMULADOR ============ -->
+  <section id="view-simulator" class="view hidden">
+    <header class="topbar">
+      <div class="brand small">
+        <span class="brand-icon">📝</span>
+        <span id="sim-title">Simulador</span>
+      </div>
+      <button class="btn btn-ghost" id="btn-sim-exit">Salir</button>
+    </header>
+
+    <div class="container narrow">
+      <!-- progreso -->
+      <div class="progress-wrap" id="sim-progress-wrap">
+        <div class="progress-info">
+          <span id="sim-counter">Pregunta 1</span>
+          <span id="sim-score" class="muted">Aciertos: 0</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="sim-fill"></div></div>
+      </div>
+
+      <!-- pregunta -->
+      <div class="card sim-card" id="sim-question">
+        <div class="sim-topic" id="sim-topic"></div>
+        <h3 class="sim-question" id="sim-question-text"></h3>
+        <div class="options" id="sim-options"></div>
+        <div class="explanation hidden" id="sim-explanation">
+          <p id="sim-explanation-text"></p>
+        </div>
+        <button class="btn btn-primary btn-block hidden" id="sim-next">Siguiente</button>
+      </div>
+
+      <!-- resultados -->
+      <div class="card sim-card hidden" id="sim-results">
+        <div class="results-icon" id="results-icon">🎉</div>
+        <h2 id="results-title">¡Terminaste!</h2>
+        <p class="results-score" id="results-score"></p>
+        <p class="muted center" id="results-msg"></p>
+        <button class="btn btn-primary btn-block" id="btn-sim-restart">Intentar de nuevo</button>
+        <button class="btn btn-ghost btn-block" id="btn-sim-back">Volver al panel</button>
+      </div>
+    </div>
+  </section>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
