@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maestro de Bolsillo · Mes 4 - Academia Nexo IA</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="min-h-screen">
+  <header class="nexo-header">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center gap-3">
+      <a href="../dashboard.html" class="btn-ghost px-3 py-1.5 text-sm"><i class="fa-solid fa-arrow-left"></i></a>
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-book text-violet-700"></i>
+        <span class="nexo-brand">Maestro de Bolsillo · Mes 4</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 py-6">
+    <div class="flex gap-2 mb-6 overflow-x-auto">
+      <a href="mes1.html" class="px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap btn-ghost">Mes 1</a><a href="mes2.html" class="px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap btn-ghost">Mes 2</a><a href="mes3.html" class="px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap btn-ghost">Mes 3</a><a href="mes4.html" class="px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap tab-active">Mes 4</a>
+    </div>
+
+    <div id="content"><p class="text-white/80 text-center py-10">Cargando…</p></div>
+  </main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="../firebase-config.js"></script>
+<script>
+  const MES = 4;
+  const SUBJECTS = [["matematicas", "Matemáticas", "fa-calculator"], ["espanol", "Español", "fa-book-open"], ["historia", "Historia", "fa-landmark"], ["quimica", "Química", "fa-flask"], ["civica", "Cívica", "fa-scale-balanced"]];
+  const $ = id => document.getElementById(id);
+
+  auth.onAuthStateChanged(async user => {
+    if (!user) { location.href = "../index.html"; return; }
+    const isAdmin = ADMIN_UIDS.includes(user.uid);
+    let meses = [];
+    try {
+      const snap = await db.collection("usuarios").doc(user.uid).get();
+      if (snap.exists) { meses = snap.data().meses_acceso || []; }
+    } catch (e) {}
+    const unlocked = isAdmin || meses.includes(MES);
+    render(unlocked);
+  });
+
+  function render(unlocked){
+    const el = $("content");
+    if (!unlocked) {
+      el.innerHTML = '<div class="card p-6 text-center">'
+        + '<i class="fa-solid fa-lock text-red-400 text-3xl mb-3"></i>'
+        + '<h2 class="font-extrabold text-slate-800 text-lg">Mes bloqueado</h2>'
+        + '<p class="text-slate-500 text-sm mt-1 mb-4">Adquiere el acceso para desbloquear el Mes '+MES+' de Maestro de Bolsillo.</p>'
+        + '<a href="'+PAY_LINKS.hotmart+'" class="btn-pay inline-block px-5 py-2.5"><i class="fa-solid fa-credit-card"></i> Comprar en Hotmart</a>'
+        + '</div>';
+      return;
+    }
+    let cards = SUBJECTS.map(s =>
+      '<a href="'+s[0]+'.html?mes='+MES+'" class="card p-5 flex items-center gap-4">'
+      + '<div class="w-11 h-11 rounded-xl btn-nexo flex items-center justify-center text-white text-lg"><i class="fa-solid '+s[2]+'"></i></div>'
+      + '<div class="flex-1"><div class="font-bold text-slate-800">'+s[1]+'</div>'
+      + '<div class="text-slate-400 text-xs">Simulador · Mes '+MES+'</div></div>'
+      + '<i class="fa-solid fa-arrow-right text-violet-400"></i></a>'
+    ).join("");
+    el.innerHTML = '<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 fade-in">'+cards+'</div>';
+  }
+</script>
+</body>
+</html>

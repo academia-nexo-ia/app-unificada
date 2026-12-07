@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cívica - Maestro de Bolsillo</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen">
+  <header class="nexo-header">
+    <div class="max-w-2xl mx-auto px-4 py-3 flex items-center gap-3">
+      <a href="mes1.html" class="btn-ghost px-3 py-1.5 text-sm"><i class="fa-solid fa-arrow-left"></i></a>
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-pen-to-square text-violet-700"></i>
+        <span class="nexo-brand">Cívica</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-2xl mx-auto px-4 py-6">
+    <div id="loading" class="text-white/80 text-center py-12">Cargando simulador…</div>
+
+    <div id="error" class="hidden card p-6 text-center">
+      <i class="fa-solid fa-triangle-exclamation text-amber-500 text-3xl mb-3"></i>
+      <h2 class="font-extrabold text-slate-800 text-lg">No se pudieron cargar las preguntas</h2>
+      <p class="text-slate-500 text-sm mt-1">Asegúrate de colocar el archivo de datos correcto en la carpeta <code>data/</code>.</p>
+      <a href="mes1.html" class="btn-ghost inline-block px-5 py-2.5 mt-4">Volver</a>
+    </div>
+
+    <div id="sim" class="hidden fade-in">
+      <div class="flex justify-between text-white text-sm mb-2">
+        <span id="counter">Pregunta 1</span>
+        <span id="score">Aciertos: 0</span>
+      </div>
+      <div class="progress-track mb-5"><div id="bar" class="progress-fill"></div></div>
+
+      <div class="card p-5">
+        <p id="question" class="text-slate-800 font-semibold text-lg mb-5"></p>
+        <div id="options" class="space-y-3"></div>
+
+        <div id="feedback" class="hidden mt-5 rounded-xl p-4 text-sm">
+          <p id="fb-title" class="font-extrabold mb-1"></p>
+          <p id="fb-expl" class="text-slate-600"></p>
+        </div>
+        <button id="btn-next" class="btn-nexo w-full py-3 mt-5 hidden">Siguiente <i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+    </div>
+
+    <div id="results" class="hidden card p-7 text-center fade-in">
+      <h2 class="font-extrabold text-slate-800 text-xl mb-4">Resultados</h2>
+      <div id="ring" class="result-ring mb-4">0%</div>
+      <p id="msg" class="text-slate-600 font-semibold mb-1"></p>
+      <p id="detail" class="text-slate-400 text-sm mb-6"></p>
+      <div class="flex flex-col sm:flex-row gap-3">
+        <button id="btn-retry" class="btn-ghost flex-1 py-3"><i class="fa-solid fa-rotate-right"></i> Reiniciar</button>
+        <a href="mes1.html" class="btn-nexo flex-1 py-3 text-center">Volver al inicio</a>
+      </div>
+    </div>
+  </main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+  const REL = "";
+  const SUBJECT = "Cívica";
+  function dataUrl(){ const p=new URLSearchParams(location.search);const m=p.get('mes')||'1';return REL+'data/civica_mes'+m+'.json'; }
+
+  const $ = id => document.getElementById(id);
+  let questions = [], idx = 0, score = 0, answered = false;
+
+  auth.onAuthStateChanged(user => {
+    if (!user) { location.href = REL + "index.html"; return; }
+    load();
+  });
+
+  function load(){
+    fetch(dataUrl())
+      .then(r => { if (!r.ok) throw new Error("404"); return r.json(); })
+      .then(d => {
+        questions = (d && d.questions) ? d.questions : [];
+        if (!questions.length) { fail(); return; }
+        $("loading").classList.add("hidden");
+        $("sim").classList.remove("hidden");
+        renderQ();
+      })
+      .catch(() => fail());
+  }
+  function fail(){ $("loading").classList.add("hidden"); $("error").classList.remove("hidden"); }
+
+  function renderQ(){
+    answered = false;
+    const q = questions[idx];
+    $("counter").textContent = "Pregunta " + (idx+1) + " de " + questions.length;
+    $("score").textContent = "Aciertos: " + score;
+    $("bar").style.width = Math.round((idx / questions.length) * 100) + "%";
+    $("question").textContent = q.pregunta;
+    const opts = q.options || {};
+    $("options").innerHTML = Object.keys(opts).map(k =>
+      '<button class="option-btn" data-k="'+k+'"><span class="font-extrabold text-violet-600 mr-2">'+k+')</span>'+opts[k]+'</button>'
+    ).join("");
+    document.querySelectorAll(".option-btn").forEach(b => b.onclick = () => choose(b));
+    $("feedback").classList.add("hidden");
+    $("btn-next").classList.add("hidden");
+  }
+
+  function choose(btn){
+    if (answered) return;
+    answered = true;
+    const q = questions[idx];
+    const chosen = btn.getAttribute("data-k");
+    const correct = q.correctAnswer;
+    document.querySelectorAll(".option-btn").forEach(b => {
+      b.disabled = true;
+      if (b.getAttribute("data-k") === correct) b.classList.add("correct");
+      else if (b.getAttribute("data-k") === chosen) b.classList.add("incorrect");
+    });
+    if (chosen === correct) score++;
+    const fb = $("feedback");
+    fb.classList.remove("hidden");
+    if (chosen === correct){
+      fb.style.background = "#dcfce7";
+      $("fb-title").textContent = "¡Correcto!";
+      $("fb-title").style.color = "#15803d";
+    } else {
+      fb.style.background = "#fee2e2";
+      $("fb-title").textContent = "Incorrecto. La respuesta correcta era " + correct + ".";
+      $("fb-title").style.color = "#b91c1c";
+    }
+    $("fb-expl").textContent = q.explanation || "";
+    $("btn-next").classList.remove("hidden");
+    $("btn-next").innerHTML = (idx === questions.length-1) ? 'Ver resultados <i class="fa-solid fa-flag-checkered"></i>' : 'Siguiente <i class="fa-solid fa-arrow-right"></i>';
+  }
+
+  $("btn-next").onclick = () => {
+    idx++;
+    if (idx < questions.length) renderQ(); else showResults();
+  };
+
+  function showResults(){
+    $("sim").classList.add("hidden");
+    $("results").classList.remove("hidden");
+    const pct = Math.round((score / questions.length) * 100);
+    const ring = $("ring");
+    ring.textContent = pct + "%";
+    let color, msg;
+    if (pct >= 80){ color = "#22c55e"; msg = "¡Excelente! Dominas este tema."; }
+    else if (pct >= 60){ color = "#f59e0b"; msg = "¡Bien! Sigue practicando para mejorar."; }
+    else { color = "#ef4444"; msg = "Necesitas repasar. ¡No te rindas!"; }
+    ring.style.background = color;
+    $("msg").textContent = msg;
+    $("detail").textContent = "Acertaste " + score + " de " + questions.length + " preguntas.";
+  }
+
+  $("btn-retry").onclick = () => { idx = 0; score = 0; $("results").classList.add("hidden"); $("sim").classList.remove("hidden"); renderQ(); };
+</script>
+</body>
+</html>
